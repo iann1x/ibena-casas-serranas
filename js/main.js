@@ -1,0 +1,216 @@
+(() => {
+  'use strict';
+
+  const WHATSAPP_NUMBER = '5492656406657';
+
+  // Sticky Header
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile Menu Toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Unit Photo Sliders
+  document.querySelectorAll('.unit-slider').forEach((slider) => {
+    const slides = Array.from(slider.querySelectorAll('.slide'));
+    const dotsWrap = slider.querySelector('.slider-dots');
+    const prevBtn = slider.querySelector('.prev');
+    const nextBtn = slider.querySelector('.next');
+    let current = 0;
+
+    const dots = slides.map((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Ver foto ${idx + 1}`);
+      dot.addEventListener('click', () => goTo(idx));
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    const goTo = (index) => {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    };
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+  });
+
+  // Preselect unit when clicking "Consultar fechas" on a unit card
+  const unitSelect = document.getElementById('unit');
+  document.querySelectorAll('[data-select-unit]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (unitSelect) {
+        unitSelect.value = btn.getAttribute('data-select-unit');
+      }
+    });
+  });
+
+  // Gallery Filtering & Lightbox
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      galleryItems.forEach((item) => {
+        const show = filter === 'all' || item.dataset.category === filter;
+        item.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  let activeItems = [];
+  let lightboxIndex = 0;
+
+  const openLightbox = (clickedItem) => {
+    activeItems = galleryItems.filter((i) => !i.classList.contains('hidden'));
+    lightboxIndex = activeItems.indexOf(clickedItem);
+    renderLightbox();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const renderLightbox = () => {
+    const item = activeItems[lightboxIndex];
+    if (!item) return;
+    const img = item.querySelector('img');
+    const cap = item.querySelector('figcaption');
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = cap ? cap.textContent : img.alt;
+  };
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  galleryItems.forEach((item) => {
+    item.addEventListener('click', () => openLightbox(item));
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxPrev.addEventListener('click', () => {
+    lightboxIndex = (lightboxIndex - 1 + activeItems.length) % activeItems.length;
+    renderLightbox();
+  });
+  lightboxNext.addEventListener('click', () => {
+    lightboxIndex = (lightboxIndex + 1) % activeItems.length;
+    renderLightbox();
+  });
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lightboxPrev.click();
+    if (e.key === 'ArrowRight') lightboxNext.click();
+  });
+
+  // Booking Form -> Prefilled WhatsApp Message
+  const bookingForm = document.getElementById('bookingForm');
+  const checkinInput = document.getElementById('checkin');
+  const checkoutInput = document.getElementById('checkout');
+
+  // Set default min date to today
+  const todayStr = new Date().toISOString().split('T')[0];
+  if (checkinInput) checkinInput.min = todayStr;
+  if (checkoutInput) checkoutInput.min = todayStr;
+
+  if (checkinInput && checkoutInput) {
+    checkinInput.addEventListener('change', () => {
+      checkoutInput.min = checkinInput.value || todayStr;
+      if (checkoutInput.value && checkoutInput.value < checkinInput.value) {
+        checkoutInput.value = checkinInput.value;
+      }
+    });
+  }
+
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const checkin = checkinInput.value;
+      const checkout = checkoutInput.value;
+      const guests = document.getElementById('guests').value;
+      const unit = document.getElementById('unit').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const formatDate = (d) => {
+        if (!d) return '';
+        const [y, m, day] = d.split('-');
+        return `${day}/${m}/${y}`;
+      };
+
+      let msg = `Hola Ibena Casas Serranas! Quisiera consultar disponibilidad y tarifas:\n`;
+      msg += `• Ingreso: ${formatDate(checkin)}\n`;
+      msg += `• Egreso: ${formatDate(checkout)}\n`;
+      msg += `• Huéspedes: ${guests}\n`;
+      msg += `• Alojamiento: ${unit}`;
+      if (notes) msg += `\n• Comentario: ${notes}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  // Footer dynamic year
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    const y = new Date().getFullYear();
+    yearEl.textContent = y >= 2026 ? y : 2026;
+  }
+
+  // Scroll Reveal Observer
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('visible'));
+  }
+})();
