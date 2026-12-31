@@ -536,6 +536,11 @@ h2 em, h1 em {
   gap: 2rem;
 }
 
+.units-grid.units-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
 .unit-card {
   background: var(--bg-card);
   border-radius: var(--radius-lg);
@@ -591,6 +596,38 @@ h2 em, h1 em {
 
 .unit-badge.badge-forest {
   background: rgba(53, 75, 50, 0.9);
+}
+
+.unit-badge.badge-earth {
+  background: rgba(140, 90, 60, 0.92);
+}
+
+.unit-video-row {
+  margin-bottom: 1.15rem;
+}
+
+.btn-video-tour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(140, 90, 60, 0.35);
+  background: var(--bg-sand);
+  color: var(--ink-dark);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-video-tour:hover {
+  background: var(--accent-earth);
+  border-color: var(--accent-earth);
+  color: #FFFDF9;
 }
 
 .slider-btn {
@@ -652,7 +689,7 @@ h2 em, h1 em {
 }
 
 .unit-body {
-  padding: 1.8rem;
+  padding: 1.55rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1289,6 +1326,101 @@ h2 em, h1 em {
 .lightbox-nav.prev { left: 1.25rem; }
 .lightbox-nav.next { right: 1.25rem; }
 
+/* ==========================================================================
+   Instagram Reel Video Tour Modal
+   ========================================================================== */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(16, 12, 9, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.video-modal.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.video-modal-card {
+  width: min(420px, 94vw);
+  max-height: 92vh;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.video-modal-header strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink-dark);
+  line-height: 1.15;
+}
+
+.video-modal-header span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.video-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--bg-sand);
+  color: var(--ink-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.video-modal-close:hover {
+  background: var(--ink-dark);
+  color: #FFFDF9;
+}
+
+.video-modal-frame {
+  width: 100%;
+  height: min(540px, 66vh);
+  background: #14100C;
+}
+
+.video-modal-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-modal-footer {
+  padding: 0.85rem 1.2rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
 /* Scroll reveal */
 .reveal {
   opacity: 0;
@@ -1304,9 +1436,16 @@ h2 em, h1 em {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+@media (max-width: 1080px) {
+  .units-grid.units-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .experience-grid,
   .units-grid,
+  .units-grid.units-grid-3,
   .location-grid,
   .booking-shell {
     grid-template-columns: 1fr;

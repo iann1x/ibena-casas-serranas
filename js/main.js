@@ -136,11 +136,45 @@
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') lightboxPrev.click();
-    if (e.key === 'ArrowRight') lightboxNext.click();
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') lightboxPrev.click();
+      if (e.key === 'ArrowRight') lightboxNext.click();
+    }
+    if (reelModal && reelModal.classList.contains('open') && e.key === 'Escape') {
+      closeReel();
+    }
   });
+
+  // Instagram Reel Video Tour Modal (Depto 35 m² · 2 personas)
+  const reelModal = document.getElementById('reelModal');
+  const openReelBtn = document.getElementById('openReelModal');
+  const closeReelBtn = document.getElementById('closeReelModal');
+  const reelFrameHost = document.getElementById('reelFrameHost');
+  const REEL_EMBED_URL = 'https://www.instagram.com/reel/DEdIvYJPx-1/embed/';
+
+  const closeReel = () => {
+    if (!reelModal) return;
+    reelModal.classList.remove('open');
+    reelModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (reelFrameHost) reelFrameHost.innerHTML = '';
+  };
+
+  if (openReelBtn && reelModal && reelFrameHost) {
+    openReelBtn.addEventListener('click', () => {
+      reelFrameHost.innerHTML = `<iframe src="${REEL_EMBED_URL}" title="Recorrido Depto Serrano para 2 personas" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      reelModal.classList.add('open');
+      reelModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+  }
+  if (closeReelBtn) closeReelBtn.addEventListener('click', closeReel);
+  if (reelModal) {
+    reelModal.addEventListener('click', (e) => {
+      if (e.target === reelModal) closeReel();
+    });
+  }
 
   // Booking Form -> Prefilled WhatsApp Message
   const bookingForm = document.getElementById('bookingForm');

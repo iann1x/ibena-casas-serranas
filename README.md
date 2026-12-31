@@ -10,7 +10,10 @@ Sitio web oficial turístico de **Ibena Casas Serranas**, complejo de cabañas y
 ## Características
 - Diseño editorial turístico optimizado para móviles y escritorio, enfocado en turismo de **Merlo, San Luis y la Costa de los Comechingones**.
 - Galería interactiva con filtros y visor Lightbox con todas las fotos reales de `@casas_serranas_ibena` y fotografías restauradas del entorno serrano.
-- Presentación de unidades (*Casa Serrana Familiar 75 m² hasta 6 personas* y *Casa Serrana para Parejas 2 personas*) con carrusel interactivo de fotos.
+- Presentación de las **3 unidades actuales** con carruseles interactivos:
+  1. *Cabaña Serrana Familiar* (75 m², hasta 6 personas, 2 dormitorios, garaje techado).
+  2. *Depto Serrano para 4* (35 m², cama matrimonial + cucheta, cocina-comedor equipada).
+  3. *Depto Serrano para 2* (35 m², equipado para parejas + recorrido en video Reel integrado).
 - Guía turística de la zona: Dique Piscu Yaco, Reserva Natural Quebrada de Villa Elena, Arroyo, Cascada Esmeralda, Chorro Grande, Villa de Merlo y Carpintería.
 - Mapa interactivo de ubicación y formulario directo de consultas de disponibilidad hacia WhatsApp.
 - SEO local (`LodgingBusiness` JSON-LD + Open Graph para compartir por WhatsApp y Facebook).
