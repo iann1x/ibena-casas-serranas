@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ibena-casas-serranas.pages.dev/sitemap.xml

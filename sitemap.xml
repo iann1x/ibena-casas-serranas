@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ibena-casas-serranas.pages.dev/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ibena-casas-serranas.pages.dev/assets/images/sierras-comechingones.jpg</image:loc>
+      <image:title>Sierras de los Comechingones desde Ibena Casas Serranas en Villa Elena Norte</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ibena-casas-serranas.pages.dev/assets/images/ig/nov2025_01.jpg</image:loc>
+      <image:title>Cabaña Serrana Familiar 75 m2 para 6 personas en Cortaderas, San Luis</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ibena-casas-serranas.pages.dev/assets/images/depto4/exterior-atardecer.jpg</image:loc>
+      <image:title>Departamentos Serranos 35 m2 al pie de las sierras cerca de Merlo, San Luis</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ibena-casas-serranas.pages.dev/assets/images/arroyo-villa-elena.jpg</image:loc>
+      <image:title>Arroyo cristalino en Villa Elena Norte, Cortaderas, San Luis</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ibena-casas-serranas.pages.dev/assets/images/ig/nov2023_01.jpg</image:loc>
+      <image:title>Dique Piscu Yaco a 5 minutos de Ibena Casas Serranas</image:title>
+    </image:image>
+  </url>
+</urlset>
