@@ -229,8 +229,17 @@
     yearEl.textContent = y >= 2026 ? y : 2026;
   }
 
-  // Scroll Reveal Observer
+  // Scroll Reveal Observer (also immediately reveals elements already in/above viewport on hash loads)
   const reveals = document.querySelectorAll('.reveal');
+  const checkImmediateReveals = () => {
+    const vh = window.innerHeight || 800;
+    reveals.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh + 60) {
+        el.classList.add('visible');
+      }
+    });
+  };
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -241,9 +250,11 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
     );
     reveals.forEach((el) => observer.observe(el));
+    checkImmediateReveals();
+    window.addEventListener('hashchange', () => setTimeout(checkImmediateReveals, 50));
   } else {
     reveals.forEach((el) => el.classList.add('visible'));
   }
