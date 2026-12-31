@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = '5492656406657';
+  // Liliana (gestión de reservas)
+  const WHATSAPP_NUMBER = '5492664834966';
 
   // Sticky Header
   const header = document.getElementById('siteHeader');
