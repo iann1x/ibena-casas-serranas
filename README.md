@@ -3,7 +3,8 @@
 Sitio web oficial turístico de **Ibena Casas Serranas**, complejo de cabañas y casas serranas en **Villa Elena Norte, Cortaderas, San Luis** — a 5 minutos del Dique Piscu Yaco y 15 minutos de Villa de Merlo sobre el corredor de la Ruta Provincial Nº 1.
 
 ## Sitio publicado
-- **Web en vivo (GitHub Pages):** https://iann1x.github.io/ibena-casas-serranas/
+- **Web principal (Cloudflare Pages):** https://ibena-casas-serranas.pages.dev/
+- **Espejo en GitHub Pages:** https://iann1x.github.io/ibena-casas-serranas/
 - **Instagram:** [@casas_serranas_ibena](https://www.instagram.com/casas_serranas_ibena/)
 
 ## Características
